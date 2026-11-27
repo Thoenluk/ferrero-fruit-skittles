@@ -13,7 +13,7 @@ import static main.java.Variables.getVariable;
 public class Scheduler {
     static {
         new Variables.Builder()
-                .setCritChance(1060)
+                .setCritChance(60)
                 .setFrostSpellPower(0)
                 .setFireSpellPower(44)
                 .setSpellPower(157)
