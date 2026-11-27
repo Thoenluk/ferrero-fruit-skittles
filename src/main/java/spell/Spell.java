@@ -9,7 +9,6 @@ public abstract class Spell {
     private final int baseCritChance;
     private final int critMultiplier;
     private final int refundOnCrit;
-    private final int cooldown;
     private final int baseDirectDamage;
     private final int dotDamage;
 
@@ -18,13 +17,12 @@ public abstract class Spell {
         baseCost = calculateBaseCost();
         critMultiplier = calculateCritMultiplier();
         refundOnCrit = (baseCost * getVariable(MASTER_OF_ELEMENTS_REFUND_PERCENTAGE)) / 1000;
-        cooldown = getCooldown();
         baseDirectDamage = calculateBaseDamage();
         dotDamage = calculateDotDamage();
     }
 
-    public boolean isReady(final int timeSinceLastCast) {
-        return timeSinceLastCast >= cooldown;
+    public boolean usesCooldown() {
+        return false;
     }
 
     public int calculateCritChance(final boolean frozen) {
@@ -160,10 +158,6 @@ public abstract class Spell {
 
     public boolean isFire() {
         return false;
-    }
-
-    int getCooldown() {
-        return 0;
     }
 
     int getBaseDotDamage() {

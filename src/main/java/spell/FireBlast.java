@@ -12,12 +12,12 @@ public class FireBlast extends Spell {
     }
 
     @Override
-    int getCooldown() {
-        return 60;
+    public boolean isFire() {
+        return true;
     }
 
     @Override
-    public boolean isFire() {
+    public boolean usesCooldown() {
         return true;
     }
 

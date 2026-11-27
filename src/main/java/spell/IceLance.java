@@ -7,13 +7,13 @@ public class IceLance extends Spell {
     }
 
     @Override
-    int getCooldown() {
-        return 60;
+    int getBaseDirectDamage() {
+        return 192;
     }
 
     @Override
-    int getBaseDirectDamage() {
-        return 192;
+    public boolean usesCooldown() {
+        return true;
     }
 
     @Override

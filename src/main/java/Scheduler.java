@@ -35,6 +35,7 @@ public class Scheduler {
     int heatingUp = 0;
     int ignites = 0;
     int igniteUntil = -10_000;
+    int sharedCooldownUntil = -10_000;
 
     void main() {
         final long startTime = System.nanoTime();
@@ -49,6 +50,9 @@ public class Scheduler {
             updateHeatingUp(spell, critChance);
             updateMana(spell, critChance);
             LAST_CAST.put(spell, currentTime);
+            if (spell.usesCooldown()) {
+                sharedCooldownUntil = currentTime + 60;
+            }
             currentTime += spell.getCastTime();
             CAST_AMOUNTS.compute(spell, ((_, castAmount) -> castAmount + 1));
         }
@@ -91,12 +95,18 @@ public class Scheduler {
     private Spell findNextSpell() {
         final int scorchTime = 300 - calculateTimeSinceLastCast(SCORCH);
         for (final Spell spell : SPELLS) {
-            final int timeSinceLastCast = calculateTimeSinceLastCast(spell);
-            if (spell.isReady(timeSinceLastCast) && spell.shouldCast(hasFingersOfFrost(), scorchTime, heatingUp)) {
+            if (isSpellReady(spell) && spell.shouldCast(hasFingersOfFrost(), scorchTime, heatingUp)) {
                 return spell;
             }
         }
         throw new IllegalStateException("Could not find a next spell to cast?");
+    }
+
+    private boolean isSpellReady(final Spell spell) {
+        if (spell.usesCooldown()) {
+            return sharedCooldownUntil <= currentTime;
+        }
+        return true;
     }
 
     private boolean hasFingersOfFrost() {
