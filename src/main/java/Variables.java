@@ -13,6 +13,10 @@ public class Variables {
                     Map.entry(FROST_CHANNELING_ACTUAL_COST, 850),
                     Map.entry(FINGERS_OF_FROST, 2),
                     Map.entry(SHATTER, 500),
+                    Map.entry(IMPROVED_CONE_OF_COLD, 1000),
+                    Map.entry(WINTERS_CHILL, 1),
+                    Map.entry(ICE_BARRIER, 1000),
+                    Map.entry(INCINERATION, 20),
                     Map.entry(IGNITE, 1400),
                     Map.entry(MASTER_OF_ELEMENTS_REFUND_PERCENTAGE, 200),
                     Map.entry(IMPROVED_SCORCH, 1150),
@@ -34,6 +38,14 @@ public class Variables {
         FINGERS_OF_FROST,
         // 0500
         SHATTER,
+        // 1350
+        IMPROVED_CONE_OF_COLD,
+        // 2
+        WINTERS_CHILL,
+        // 1200
+        ICE_BARRIER,
+        // 100
+        INCINERATION,
         // 1400
         IGNITE,
         // 0200
@@ -61,6 +73,41 @@ public class Variables {
     }
 
     public record Builder() {
+        Builder setImprovedConeOfCold(final int improvedConeOfCold) {
+            VARIABLES.put(IMPROVED_CONE_OF_COLD, improvedConeOfCold);
+            return this;
+        }
+
+        Builder setWintersChill(final int wintersChill) {
+            VARIABLES.put(WINTERS_CHILL, wintersChill);
+            return this;
+        }
+
+        Builder setIceBarrier(final int iceBarrier) {
+            VARIABLES.put(ICE_BARRIER, iceBarrier);
+            return this;
+        }
+
+        Builder setIncineration(final int incineration) {
+            VARIABLES.put(INCINERATION, incineration);
+            return this;
+        }
+
+        Builder setImprovedScorch(final int improvedScorch) {
+            VARIABLES.put(IMPROVED_SCORCH, improvedScorch);
+            return this;
+        }
+
+        Builder setCriticalMass(final int criticalMass) {
+            VARIABLES.put(CRITICAL_MASS, criticalMass);
+            return this;
+        }
+
+        Builder setFirePower(final int firePower) {
+            VARIABLES.put(FIRE_POWER, firePower);
+            return this;
+        }
+
         Builder setCritChance(final int critChance) {
             VARIABLES.put(CRIT_CHANCE, critChance);
             return this;

@@ -1,5 +1,8 @@
 package main.java.spell;
 
+import static main.java.Variables.Variable.INCINERATION;
+import static main.java.Variables.getVariable;
+
 public class FireBlast extends Spell {
     @Override
     int getBaseCost() {
@@ -37,7 +40,12 @@ public class FireBlast extends Spell {
     }
 
     @Override
-    public boolean shouldCast(boolean frozen, int scorchTime, int heatingUp) {
+    public int calculateCritChance(boolean frozen) {
+        return super.calculateCritChance(frozen) + getVariable(INCINERATION);
+    }
+
+    @Override
+    public boolean shouldCast(boolean frozen, int scorchTime, int heatingUp, int wintersChill) {
         return true;
     }
 }

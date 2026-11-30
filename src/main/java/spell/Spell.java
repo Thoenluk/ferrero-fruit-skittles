@@ -48,6 +48,10 @@ public abstract class Spell {
             damage *= firePowerMultiplier;
             damage /= 1000;
         }
+        if (isFrost()) {
+            damage *= getVariable(ICE_BARRIER);
+            damage /= 1000;
+        }
         return damage;
     }
 
@@ -71,6 +75,14 @@ public abstract class Spell {
     }
 
     public boolean spendsHeatingUp() {
+        return false;
+    }
+
+    public boolean appliesWintersChill() {
+        return false;
+    }
+
+    public boolean spendsWintersChill() {
         return false;
     }
 
@@ -186,5 +198,5 @@ public abstract class Spell {
 
     abstract int getBaseCost();
 
-    public abstract boolean shouldCast(final boolean frozen, final int scorchTime, final int heatingUp);
+    public abstract boolean shouldCast(final boolean frozen, final int scorchTime, final int heatingUp, int wintersChill);
 }

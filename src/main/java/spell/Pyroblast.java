@@ -47,7 +47,7 @@ public class Pyroblast extends Spell {
     }
 
     @Override
-    public boolean shouldCast(boolean frozen, int scorchTime, int heatingUp) {
+    public boolean shouldCast(boolean frozen, int scorchTime, int heatingUp, int wintersChill) {
         return heatingUp >= 3000;
     }
 

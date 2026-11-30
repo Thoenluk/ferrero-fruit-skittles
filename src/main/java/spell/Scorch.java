@@ -22,7 +22,7 @@ public class Scorch extends Spell {
     }
 
     @Override
-    public boolean shouldCast(boolean frozen, int scorchTime, int heatingUp) {
+    public boolean shouldCast(boolean frozen, int scorchTime, int heatingUp, int wintersChill) {
         return scorchTime <= 42;
     }
 
